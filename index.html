@@ -32,7 +32,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#141110;
 #toast{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:22px;font-weight:800;
   color:#ffd79a;text-shadow:0 3px 10px #000;opacity:0;transition:opacity .25s;transform:translateY(-6px)}
 #toast.on{opacity:1;transform:none}
-#controls{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;
+#controls{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;direction:ltr;
   padding:0 14px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
 .cluster{display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
 .pad{width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
@@ -639,7 +639,7 @@ function drawArrow() {
 function render(t) {
   const vw = W / scale, vh = H / scale;
   const x0 = cam.x - vw / 2, y0 = cam.y - vh / 2;
-  const cyc = (t * 0.011) % 1;
+  const cyc = (t * 0.011 + 0.25) % 1;
   const night = Math.max(0, Math.min(1, Math.sin(cyc * Math.PI * 2) * 0.5 + 0.5));
 
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -665,7 +665,7 @@ function render(t) {
   ctx.restore();
 
   if (night > 0.45) {
-    ctx.fillStyle = 'rgba(14,16,44,' + ((night - 0.45) * 0.55) + ')';
+    ctx.fillStyle = 'rgba(14,16,44,' + ((night - 0.45) * 0.34) + ')';
     ctx.fillRect(0, 0, W, H);
   }
   drawArrow();
