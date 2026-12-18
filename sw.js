@@ -1,4 +1,4 @@
-const CACHE = 'shaware3-v4';
+const CACHE = 'shaware3-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-512.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
